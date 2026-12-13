@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Documentation
+
+- `docs/` is now the component reference: an overview (`docs/README.md`) and pages for configuration, config formats, hot reload, certificates and operations, listed in `docs/docs.yaml`. They replace `docs/wrapper-runtime.md`.
+- Corrected against the code: the order in which the wrapper writes entity types, and the exit status (`0`) after a child exit or a failed config write in `StartRouter`.
+- README version table corrected to wrapper **v3.9.5** (it said v3.8.3).
+
 
 ## [v3.9.5] - 2026-11-19
 

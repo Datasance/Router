@@ -1,0 +1,20 @@
+# Router docs manifest (component docs contract v1).
+# Lists the pages that publish to docs.datasance.com under /reference/router/.
+# Order here is the sidebar order. Pages not listed stay in the repo only.
+# The contract is in .claude/skills/datasance-docs/references/contract.md.
+contract: 1
+component: router
+title: Router
+index: README.md
+sections:
+  - title: Configuration
+    pages:
+      - configuration.md
+      - config-format.md
+  - title: Runtime
+    pages:
+      - hot-reload.md
+      - certificates.md
+  - title: Operations
+    pages:
+      - operations.md
