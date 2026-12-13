@@ -44,7 +44,7 @@ Module import path is always **`github.com/eclipse-iofog/router`**, even when cl
 ## Releases
 
 - Wrapper git tags: **`v3.8.0`**, **`v3.8.0-1`**, etc.
-- Embedded skupper-router version (**3.5.1**) is documented separately from wrapper semver.
+- The embedded skupper-router version is separate from wrapper semver. Record it in `CHANGELOG.md` and the README version table.
 - Images publish only on **`v*` tag push** — not on ordinary `develop` commits.
 
 ## Questions

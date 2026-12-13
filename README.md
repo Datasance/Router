@@ -8,10 +8,14 @@ Go wrapper image for **[skupper-router](https://github.com/skupperproject/skuppe
 
 | Component | Version |
 |-----------|---------|
-| Wrapper release | **v3.8.3** |
+| Wrapper release | **v3.9.5** |
 | Embedded skupper-router | **3.5.4** (compiled from upstream tag pin) |
 
 Edgelet workload label: **`iofog-router`**.
+
+## Documentation
+
+The reference starts at [docs/README.md](docs/README.md): configuration, the two config formats, hot reload, certificates and operations. The same pages publish at [docs.datasance.com/reference/router](https://docs.datasance.com/reference/router/).
 
 ## Container images
 
@@ -22,7 +26,7 @@ Identical git tree; registry and OCI labels differ by mirror CI variables only.
 | Eclipse ioFog (upstream) | `ghcr.io/eclipse-iofog/router` |
 | Datasance (PoT-facing) | `ghcr.io/datasance/router` |
 
-Release tags: `:semver` (e.g. `:3.8.0`), `:latest`, and `:main` on a unified **4-platform** manifest (`linux/amd64`, `linux/arm64`, `linux/arm/v7`, `linux/riscv64`).
+Release tags: `:semver` (e.g. `:3.9.5`), `:latest`, and `:main` on a unified **4-platform** manifest (`linux/amd64`, `linux/arm64`, `linux/arm/v7`, `linux/riscv64`).
 
 ## Dual-mirror workflow
 
@@ -46,24 +50,24 @@ Local dev overlay: `Dockerfile.dev` (`quay.io/skupper/skupper-router:3.5.4` + wr
 
 ## Modes
 
-The router runs in **Pot** mode (config from ioFog agent LocalAPI v3) or **Kubernetes** mode (config from a volume-mounted file at `QDROUTERD_CONF`). Set `SKUPPER_PLATFORM` accordingly.
+The router runs in **Edgelet** mode (config from the Edgelet LocalAPI v1; `SKUPPER_PLATFORM` unset, `pot` or `iofog`) or **Kubernetes** mode (config from a volume-mounted file at `QDROUTERD_CONF`; `SKUPPER_PLATFORM=kubernetes`).
 
 ## Environment variables
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `SKUPPER_PLATFORM` | `pot` | `pot` or `iofog` (alias; config from ioFog SDK) or `kubernetes` (config from file at `QDROUTERD_CONF`). |
+| `SKUPPER_PLATFORM` | unset | Unset, `pot` or `iofog`: Edgelet mode (config from the Edgelet LocalAPI). `kubernetes`: config from the file at `QDROUTERD_CONF`. |
 | `QDROUTERD_CONF` | `/tmp/skrouterd.json` | Path to the router JSON config. In Kubernetes mode the operator must volume-mount the router ConfigMap at this path. |
 | `QDROUTERD_HOME` | `/home/skrouterd` | Skupper home directory (set in image). |
-| `SSL_PROFILE_PATH` | `/etc/skupper-router-certs` | Directory for SSL profile certs (`ca.crt`, `tls.crt`, `tls.key` per profile). Watched in both K8s and Pot modes. |
-| `EDGELET_MICROSERVICE_UID` | *(required in pot/iofog mode)* | Edgelet microservice identity used by the SDK client. |
-| `SSL` | `true` | Enables HTTPS/WSS for ioFog Local API in Pot/iofog mode. |
+| `SSL_PROFILE_PATH` | `/etc/skupper-router-certs` | Directory for SSL profile certs (`ca.crt`, `tls.crt`, `tls.key` per profile). Watched in both modes. |
+| `EDGELET_MICROSERVICE_UID` | *(required in Edgelet mode)* | Edgelet microservice identity used by the SDK client. |
+| `SSL` | `true` | Enables HTTPS/WSS to the Edgelet LocalAPI in Edgelet mode. |
 
 ## Edgelet LocalAPI v1
 
-In PoT/iofog mode, the wrapper reads config from Edgelet LocalAPI v1 using the SDK (`GET /v1/microservices/config`) and listens for update signals over the control websocket (`/v1/microservices/control`).
+In Edgelet mode, the wrapper reads config from Edgelet LocalAPI v1 using the SDK (`GET /v1/microservices/config`) and listens for update signals over the control websocket (`/v1/microservices/control`).
 
-The container must have ioFog service-account material mounted:
+The container must have the Edgelet service-account material mounted:
 
 - token at `/var/run/secrets/edgelet.iofog.org/serviceaccount/token`
 - CA at `/var/run/secrets/edgelet.iofog.org/serviceaccount/ca.crt`
