@@ -7,7 +7,7 @@
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://github.com/eclipse-iofog/router/sbom/e2589fec5d140d3e7b0cd16faf0b3b580074aca558bac4b2e681594831c56463",
+  "documentNamespace": "https://github.com/eclipse-iofog/router/sbom/ccb87bb6340a9de42194b14ca4247c53f741a69086589528cb469aecfc624662",
   "extractedLicensingInfos": [],
   "name": "router",
   "packages": [
@@ -102,13 +102,13 @@
       "versionInfo": "v4.3.3"
     },
     {
-      "SPDXID": "SPDXRef-pkg-golang-github.com-eclipse-iofog-iofog-go-sdk-v3-v3.9.5",
+      "SPDXID": "SPDXRef-pkg-golang-github.com-eclipse-iofog-iofog-go-sdk-v3-v3.9.6",
       "copyrightText": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:golang/github.com/eclipse-iofog/iofog-go-sdk/v3@v3.9.5",
+          "referenceLocator": "pkg:golang/github.com/eclipse-iofog/iofog-go-sdk/v3@v3.9.6",
           "referenceType": "purl"
         }
       ],
@@ -116,7 +116,7 @@
       "licenseConcluded": "EPL-2.0",
       "licenseDeclared": "EPL-2.0",
       "name": "github.com/eclipse-iofog/iofog-go-sdk/v3",
-      "versionInfo": "v3.9.5"
+      "versionInfo": "v3.9.6"
     },
     {
       "SPDXID": "SPDXRef-pkg-golang-github.com-fsnotify-fsnotify-v1.7.0",
@@ -187,13 +187,13 @@
       "versionInfo": "v0.12.6-0.20200506124159-f51e540008b5"
     },
     {
-      "SPDXID": "SPDXRef-pkg-golang-golang.org-x-sys-v0.48.0",
+      "SPDXID": "SPDXRef-pkg-golang-golang.org-x-sys-v0.50.0",
       "copyrightText": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:golang/golang.org/x/sys@v0.48.0",
+          "referenceLocator": "pkg:golang/golang.org/x/sys@v0.50.0",
           "referenceType": "purl"
         }
       ],
@@ -201,7 +201,7 @@
       "licenseConcluded": "BSD-3-Clause",
       "licenseDeclared": "BSD-3-Clause",
       "name": "golang.org/x/sys",
-      "versionInfo": "v0.48.0"
+      "versionInfo": "v0.50.0"
     },
     {
       "SPDXID": "SPDXRef-pkg-golang-gotest.tools-v3-v3.5.2",
@@ -265,7 +265,7 @@
       "spdxElementId": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router"
     },
     {
-      "relatedSpdxElement": "SPDXRef-pkg-golang-github.com-eclipse-iofog-iofog-go-sdk-v3-v3.9.5",
+      "relatedSpdxElement": "SPDXRef-pkg-golang-github.com-eclipse-iofog-iofog-go-sdk-v3-v3.9.6",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router"
     },
@@ -285,7 +285,7 @@
       "spdxElementId": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router"
     },
     {
-      "relatedSpdxElement": "SPDXRef-pkg-golang-golang.org-x-sys-v0.48.0",
+      "relatedSpdxElement": "SPDXRef-pkg-golang-golang.org-x-sys-v0.50.0",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router"
     },

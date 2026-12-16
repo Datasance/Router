@@ -26,11 +26,11 @@ Required 10, optional 2, excluded 74.
 | libunwind | v1.8.1 | MIT | image |
 | skupper-router | 3.5.4 | Apache-2.0 | image |
 | libwebsockets | v4.3.3 | MIT | image |
-| github.com/eclipse-iofog/iofog-go-sdk/v3 | v3.9.5 | EPL-2.0 | linux-amd64, linux-arm, linux-arm64, linux-riscv64 |
+| github.com/eclipse-iofog/iofog-go-sdk/v3 | v3.9.6 | EPL-2.0 | linux-amd64, linux-arm, linux-arm64, linux-riscv64 |
 | github.com/fsnotify/fsnotify | v1.7.0 | BSD-3-Clause | linux-amd64, linux-arm, linux-arm64, linux-riscv64 |
 | github.com/gorilla/websocket | v1.5.3 | BSD-2-Clause | linux-amd64, linux-arm, linux-arm64, linux-riscv64 |
 | github.com/interconnectedcloud/go-amqp | v0.12.6-0.20200506124159-f51e540008b5 | MIT | linux-amd64, linux-arm, linux-arm64, linux-riscv64 |
-| golang.org/x/sys | v0.48.0 | BSD-3-Clause | linux-amd64, linux-arm, linux-arm64, linux-riscv64 |
+| golang.org/x/sys | v0.50.0 | BSD-3-Clause | linux-amd64, linux-arm, linux-arm64, linux-riscv64 |
 | k8s.io/utils | v0.0.0-20241104100929-3ea5e8cea738 | Apache-2.0 | linux-amd64, linux-arm, linux-arm64, linux-riscv64 |
 
 ### optional
@@ -93,11 +93,11 @@ Required 10, optional 2, excluded 74.
 | github.com/yuin/goldmark | v1.4.13 | MIT | — |
 | golang.org/x/crypto | v0.28.0 | BSD-3-Clause | — |
 | golang.org/x/mod | v0.12.0 | BSD-3-Clause | — |
-| golang.org/x/net | v0.60.0 | BSD-3-Clause | — |
+| golang.org/x/net | v0.64.0 | BSD-3-Clause | — |
 | golang.org/x/oauth2 | v0.27.0 | BSD-3-Clause | — |
-| golang.org/x/sync | v0.23.0 | BSD-3-Clause | — |
-| golang.org/x/term | v0.46.0 | BSD-3-Clause | — |
-| golang.org/x/text | v0.42.0 | BSD-3-Clause | — |
+| golang.org/x/sync | v0.25.0 | BSD-3-Clause | — |
+| golang.org/x/term | v0.48.0 | BSD-3-Clause | — |
+| golang.org/x/text | v0.44.0 | BSD-3-Clause | — |
 | golang.org/x/time | v0.7.0 | BSD-3-Clause | — |
 | golang.org/x/tools | v0.13.0 | BSD-3-Clause | — |
 | golang.org/x/xerrors | v0.0.0-20191204190536-9bdfabe68543 | BSD-3-Clause | — |
