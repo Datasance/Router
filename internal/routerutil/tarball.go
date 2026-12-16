@@ -115,12 +115,13 @@ func (t *Tarball) addFiles(dir string) error {
 			return err
 		}
 		if entry.IsDir() {
-			if err := t.tw.WriteHeader(&tar.Header{
+			dirHeader := &tar.Header{
 				Name:     path.Join(innerDir, entry.Name()) + "/",
 				Mode:     int64(fileStat.Mode()),
 				Typeflag: tar.TypeDir,
 				ModTime:  fileStat.ModTime(),
-			}); err != nil {
+			}
+			if err := t.tw.WriteHeader(dirHeader); err != nil {
 				return err
 			}
 			err = t.addFiles(path.Join(dir, entry.Name()))

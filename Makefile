@@ -11,10 +11,10 @@ endif
 
 export PATH := $(GOBIN):$(PATH)
 
-GOLANGCI_LINT_VERSION ?= v2.12.2
+GOLANGCI_LINT_VERSION ?= v2.16.0
 GOLANGCI_LINT         := $(GOBIN)/golangci-lint
 
-GOVULNCHECK_VERSION ?= v1.1.4
+GOVULNCHECK_VERSION ?= v1.11.0
 GOSEC_SCOPE           := ./...
 # Legacy skupper AMQP + container paths: K8s secret names (G101), AMQP type coercion (G115/G109),
 # skrouterd subprocess (G204), env/volume config paths (G304), container file modes (G301/G306), tar utils (G305/G110).
