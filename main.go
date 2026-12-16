@@ -116,7 +116,7 @@ func runKubernetesMode() error {
 		return nil
 	})
 	go watch.SSLProfileDir(ctx, config.GetSSLProfilePath(), router.OnSSLProfilesFromDisk)
-	<-exitChannel
+	<-exitChannel //nolint:errcheck // the wrapper exits 0 after the router process exits, by design
 	return nil
 }
 
@@ -135,7 +135,7 @@ func runPotMode() error {
 	go watch.SSLProfileDir(ctx, config.GetSSLProfilePath(), router.OnSSLProfilesFromDisk)
 	for {
 		select {
-		case <-exitChannel:
+		case <-exitChannel: //nolint:errcheck // the wrapper exits 0 after the router process exits, by design
 			return nil
 		case <-confChannel:
 			newConfig := &rt.Config{

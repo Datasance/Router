@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+### Security
+
+- **Go 1.27.5** (was 1.26.11; see `go.mod`). Fixes standard-library advisories GO-2026-7037 (CVE-2026-97048), GO-2026-7039 (CVE-2026-97049), GO-2026-7049 (CVE-2026-97053), GO-2026-7051 (CVE-2026-97044) and GO-2026-7052 (CVE-2026-97047). **Go 1.27.5** is now the minimum. No dependency change and no wrapper behavior change.
+
+### CI and release
+
+- **`ci.yml`**, **`release.yml`**, **`govulncheck.yml`**: Go **1.27.5** in workflow env.
+- **`Dockerfile`**, **`Dockerfile.edge`**: `golang:1.27.5-alpine` builder image, digest-pinned. **`Dockerfile.dev`**: `golang:1.27.5-alpine`.
+- **`Dockerfile`**: refresh digest pins for `ubi9/ubi-minimal` (builder and tz stages) and `ubi9/ubi` (packager).
+- **`Dockerfile.edge`**: refresh digest pins for `debian:trixie` (builder and packager) and `debian:trixie-slim`.
+- **golangci-lint v2.16.0** (was v2.12.2) in `ci.yml` and the `Makefile`; v2.12.2 cannot load Go 1.27 packages. Code adjusted for its new errcheck, revive and staticcheck findings, with no behavior change.
+- **govulncheck v1.11.0** (was v1.1.4) in the `Makefile`; v1.1.4 crashes on the Go 1.27 standard library.
+
 ### Documentation
 
 - `docs/` is now the component reference: an overview (`docs/README.md`) and pages for configuration, config formats, hot reload, certificates and operations, listed in `docs/docs.yaml`. They replace `docs/wrapper-runtime.md`.

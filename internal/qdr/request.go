@@ -53,12 +53,9 @@ func (s *RequestServer) Run(ctx context.Context) error {
 	if err != nil {
 		return fmt.Errorf("could not open receiver for %s: %w", s.address, err)
 	}
-	for {
-		err = s.serve(ctx, receiver, agent.anonymous)
-		if err != nil {
-			return fmt.Errorf("error handling request for %s: %w", s.address, err)
-		}
-	}
+	// serve loops until it fails, so it always returns a non-nil error.
+	err = s.serve(ctx, receiver, agent.anonymous)
+	return fmt.Errorf("error handling request for %s: %w", s.address, err)
 }
 
 func (s *RequestServer) serve(ctx context.Context, receiver *amqp.Receiver, sender *amqp.Sender) error {
