@@ -11,7 +11,7 @@ Go wrapper image for **[skupper-router](https://github.com/skupperproject/skuppe
 | Wrapper release | **v3.9.5** |
 | Embedded skupper-router | **3.5.4** (compiled from upstream tag pin) |
 
-Edgelet workload label: **`iofog-router`**.
+On an Edgelet node, Edgelet labels the router container **`edgelet.iofog.org/role=router`** and **`edgelet.iofog.org/system=true`**. It no longer sets the old `iofog-router` label.
 
 ## Documentation
 
