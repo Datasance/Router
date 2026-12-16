@@ -1,0 +1,283 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:github/apache/qpid-proton@0.41.1",
+      "description": "Built from source and linked into skupper-router.",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "qpid-proton",
+      "properties": [
+        {
+          "name": "router:closures",
+          "value": "image"
+        }
+      ],
+      "purl": "pkg:github/apache/qpid-proton@0.41.1",
+      "scope": "required",
+      "type": "library",
+      "version": "0.41.1"
+    },
+    {
+      "bom-ref": "pkg:github/libunwind/libunwind@v1.8.1",
+      "description": "Built from source; shipped in the linux/amd64 image only.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "libunwind",
+      "properties": [
+        {
+          "name": "router:closures",
+          "value": "image"
+        }
+      ],
+      "purl": "pkg:github/libunwind/libunwind@v1.8.1",
+      "scope": "required",
+      "type": "library",
+      "version": "v1.8.1"
+    },
+    {
+      "bom-ref": "pkg:github/skupperproject/skupper-router@3.5.4",
+      "description": "Built from the upstream tag by Dockerfile and Dockerfile.edge. The wrapper runs skrouterd as a child process.",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "skupper-router",
+      "properties": [
+        {
+          "name": "router:closures",
+          "value": "image"
+        }
+      ],
+      "purl": "pkg:github/skupperproject/skupper-router@3.5.4",
+      "scope": "required",
+      "type": "application",
+      "version": "3.5.4"
+    },
+    {
+      "bom-ref": "pkg:github/warmcat/libwebsockets@v4.3.3",
+      "description": "Built from source and linked into skupper-router.",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "libwebsockets",
+      "properties": [
+        {
+          "name": "router:closures",
+          "value": "image"
+        }
+      ],
+      "purl": "pkg:github/warmcat/libwebsockets@v4.3.3",
+      "scope": "required",
+      "type": "library",
+      "version": "v4.3.3"
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/eclipse-iofog/iofog-go-sdk/v3@v3.9.5",
+      "licenses": [
+        {
+          "expression": "EPL-2.0"
+        }
+      ],
+      "name": "github.com/eclipse-iofog/iofog-go-sdk/v3",
+      "properties": [
+        {
+          "name": "router:closures",
+          "value": "linux-amd64,linux-arm,linux-arm64,linux-riscv64"
+        }
+      ],
+      "purl": "pkg:golang/github.com/eclipse-iofog/iofog-go-sdk/v3@v3.9.5",
+      "scope": "required",
+      "type": "library",
+      "version": "v3.9.5"
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/fsnotify/fsnotify@v1.7.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "github.com/fsnotify/fsnotify",
+      "properties": [
+        {
+          "name": "router:closures",
+          "value": "linux-amd64,linux-arm,linux-arm64,linux-riscv64"
+        }
+      ],
+      "purl": "pkg:golang/github.com/fsnotify/fsnotify@v1.7.0",
+      "scope": "required",
+      "type": "library",
+      "version": "v1.7.0"
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/google/go-cmp@v0.6.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "github.com/google/go-cmp",
+      "properties": [
+        {
+          "name": "router:closures",
+          "value": "test"
+        }
+      ],
+      "purl": "pkg:golang/github.com/google/go-cmp@v0.6.0",
+      "scope": "optional",
+      "type": "library",
+      "version": "v0.6.0"
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/gorilla/websocket@v1.5.3",
+      "licenses": [
+        {
+          "expression": "BSD-2-Clause"
+        }
+      ],
+      "name": "github.com/gorilla/websocket",
+      "properties": [
+        {
+          "name": "router:closures",
+          "value": "linux-amd64,linux-arm,linux-arm64,linux-riscv64"
+        }
+      ],
+      "purl": "pkg:golang/github.com/gorilla/websocket@v1.5.3",
+      "scope": "required",
+      "type": "library",
+      "version": "v1.5.3"
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/interconnectedcloud/go-amqp@v0.12.6-0.20200506124159-f51e540008b5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "name": "github.com/interconnectedcloud/go-amqp",
+      "properties": [
+        {
+          "name": "router:closures",
+          "value": "linux-amd64,linux-arm,linux-arm64,linux-riscv64"
+        }
+      ],
+      "purl": "pkg:golang/github.com/interconnectedcloud/go-amqp@v0.12.6-0.20200506124159-f51e540008b5",
+      "scope": "required",
+      "type": "library",
+      "version": "v0.12.6-0.20200506124159-f51e540008b5"
+    },
+    {
+      "bom-ref": "pkg:golang/golang.org/x/sys@v0.48.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "name": "golang.org/x/sys",
+      "properties": [
+        {
+          "name": "router:closures",
+          "value": "linux-amd64,linux-arm,linux-arm64,linux-riscv64"
+        }
+      ],
+      "purl": "pkg:golang/golang.org/x/sys@v0.48.0",
+      "scope": "required",
+      "type": "library",
+      "version": "v0.48.0"
+    },
+    {
+      "bom-ref": "pkg:golang/gotest.tools/v3@v3.5.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "gotest.tools/v3",
+      "properties": [
+        {
+          "name": "router:closures",
+          "value": "test"
+        }
+      ],
+      "purl": "pkg:golang/gotest.tools/v3@v3.5.2",
+      "scope": "optional",
+      "type": "library",
+      "version": "v3.5.2"
+    },
+    {
+      "bom-ref": "pkg:golang/k8s.io/utils@v0.0.0-20241104100929-3ea5e8cea738",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "name": "k8s.io/utils",
+      "properties": [
+        {
+          "name": "router:closures",
+          "value": "linux-amd64,linux-arm,linux-arm64,linux-riscv64"
+        }
+      ],
+      "purl": "pkg:golang/k8s.io/utils@v0.0.0-20241104100929-3ea5e8cea738",
+      "scope": "required",
+      "type": "library",
+      "version": "v0.0.0-20241104100929-3ea5e8cea738"
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "pkg:github/apache/qpid-proton@0.41.1",
+        "pkg:github/libunwind/libunwind@v1.8.1",
+        "pkg:github/skupperproject/skupper-router@3.5.4",
+        "pkg:github/warmcat/libwebsockets@v4.3.3",
+        "pkg:golang/github.com/eclipse-iofog/iofog-go-sdk/v3@v3.9.5",
+        "pkg:golang/github.com/fsnotify/fsnotify@v1.7.0",
+        "pkg:golang/github.com/gorilla/websocket@v1.5.3",
+        "pkg:golang/github.com/interconnectedcloud/go-amqp@v0.12.6-0.20200506124159-f51e540008b5",
+        "pkg:golang/golang.org/x/sys@v0.48.0",
+        "pkg:golang/k8s.io/utils@v0.0.0-20241104100929-3ea5e8cea738"
+      ],
+      "ref": "pkg:golang/github.com/eclipse-iofog/router"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:golang/github.com/eclipse-iofog/router",
+      "description": "Source tree of the router wrapper, plus the upstream C components that the images build and embed.",
+      "licenses": [
+        {
+          "expression": "EPL-2.0"
+        }
+      ],
+      "name": "router",
+      "purl": "pkg:golang/github.com/eclipse-iofog/router",
+      "scope": "required",
+      "type": "application",
+      "version": "NOASSERTION"
+    },
+    "timestamp": "1970-01-01T00:00:00Z",
+    "tools": {
+      "components": [
+        {
+          "name": "license-gen",
+          "type": "application",
+          "version": "1.0.0"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:23485a00-07f6-5395-9574-7cb6f17588f0",
+  "specVersion": "1.6",
+  "version": 1
+}

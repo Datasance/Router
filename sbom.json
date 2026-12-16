@@ -1,0 +1,75 @@
+{
+  "subject": {
+    "name": "router",
+    "purl": "pkg:golang/github.com/eclipse-iofog/router",
+    "license": "EPL-2.0",
+    "note": "Source tree of the router wrapper, plus the upstream C components that the images build and embed."
+  },
+  "namespace": "https://github.com/eclipse-iofog/router/sbom/",
+  "propPrefix": "router:",
+  "go": [{
+    "dir": "",
+    "required": [
+      {"name": "linux-amd64", "env": ["GOOS=linux", "GOARCH=amd64", "CGO_ENABLED=0"], "pkgs": ["."]},
+      {"name": "linux-arm64", "env": ["GOOS=linux", "GOARCH=arm64", "CGO_ENABLED=0"], "pkgs": ["."]},
+      {"name": "linux-arm", "env": ["GOOS=linux", "GOARCH=arm", "GOARM=7", "CGO_ENABLED=0"], "pkgs": ["."]},
+      {"name": "linux-riscv64", "env": ["GOOS=linux", "GOARCH=riscv64", "CGO_ENABLED=0"], "pkgs": ["."]}
+    ],
+    "tests": [
+      {"name": "test", "env": ["GOOS=linux", "GOARCH=amd64", "CGO_ENABLED=0"], "pkgs": ["./..."], "test": true, "allowErrors": true}
+    ]
+  }],
+  "components": [
+    {
+      "name": "skupper-router",
+      "version": "3.5.4",
+      "purl": "pkg:github/skupperproject/skupper-router@3.5.4",
+      "type": "application",
+      "scope": "required",
+      "license": "Apache-2.0",
+      "closures": ["image"],
+      "note": "Built from the upstream tag by Dockerfile and Dockerfile.edge. The wrapper runs skrouterd as a child process."
+    },
+    {
+      "name": "qpid-proton",
+      "version": "0.41.1",
+      "purl": "pkg:github/apache/qpid-proton@0.41.1",
+      "type": "library",
+      "scope": "required",
+      "license": "Apache-2.0",
+      "closures": ["image"],
+      "note": "Built from source and linked into skupper-router."
+    },
+    {
+      "name": "libwebsockets",
+      "version": "v4.3.3",
+      "purl": "pkg:github/warmcat/libwebsockets@v4.3.3",
+      "type": "library",
+      "scope": "required",
+      "license": "MIT",
+      "closures": ["image"],
+      "note": "Built from source and linked into skupper-router."
+    },
+    {
+      "name": "libunwind",
+      "version": "v1.8.1",
+      "purl": "pkg:github/libunwind/libunwind@v1.8.1",
+      "type": "library",
+      "scope": "required",
+      "license": "MIT",
+      "closures": ["image"],
+      "note": "Built from source; shipped in the linux/amd64 image only."
+    }
+  ],
+  "text": {
+    "intro": [
+      "This file describes the **source tree** of the router wrapper: which Go modules it compiles, at which versions, under which licenses. It also lists the upstream C components that the container images build from pinned source and embed.",
+      "`sbom.cdx.json` and `sbom.spdx.json` list required and optional components that have a version. They omit excluded modules, which nothing here compiles. Those stay in the inventory below. This file does not describe the container image as a whole: its base image, OS packages and Python packages are not listed here."
+    ],
+    "scopes": {
+      "required": "Compiled into the wrapper on a Linux platform the images ship (amd64, arm64, arm/v7, riscv64), or built from source into the images",
+      "optional": "Compiled into tests only",
+      "excluded": "Present in `go list -m all` and compiled into nothing here"
+    }
+  }
+}
