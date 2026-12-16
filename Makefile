@@ -20,7 +20,11 @@ GOSEC_SCOPE           := ./...
 # skrouterd subprocess (G204), env/volume config paths (G304), container file modes (G301/G306), tar utils (G305/G110).
 GOSEC_EXCLUDE         := G101,G109,G110,G115,G204,G301,G304,G305,G306
 
-.PHONY: all build test lint lint-fix install-lint fmt fmt-check vulncheck security-code clean
+# license-gen writes the SBOM files from sbom.json
+LICENSEGEN_VERSION ?= v1.0.0
+LICENSEGEN         := go run github.com/Datasance/license-gen/cmd/license-gen@$(LICENSEGEN_VERSION)
+
+.PHONY: all build test lint lint-fix install-lint fmt fmt-check vulncheck security-code sbom sbom-check clean
 
 all: build test
 
@@ -71,6 +75,12 @@ security-code:
 		go install github.com/securego/gosec/v2/cmd/gosec@latest; \
 	fi
 	@gosec -exclude-generated -exclude-dir=build -exclude-dir=bin -exclude=$(GOSEC_EXCLUDE) $(GOSEC_SCOPE)
+
+sbom:
+	$(LICENSEGEN)
+
+sbom-check:
+	$(LICENSEGEN) -check
 
 clean:
 	rm -rf bin/

@@ -24,6 +24,7 @@ docs/, test/, scripts/, hack/
 - Branch from `develop` (feature branches `router/<plan>-<slug>`); pull requests target `develop`.
 - Wrapper version and embedded skupper-router version are separate. Record both in `CHANGELOG.md` and the README table when either changes.
 - Base images and the upstream skupper-router tag are pinned. Change them deliberately and say so in the changelog.
+- After changing `go.mod`, `go.sum` or a pinned upstream component (skupper-router, qpid-proton, libwebsockets, libunwind), update `sbom.json` if needed, run `make sbom` and commit the four SBOM files; CI runs `make sbom-check`.
 - The Edgelet workload label `iofog-router` is a contract. Don't rename it.
 - Don't reintroduce per-file copyright headers, `push.yaml`, CI pushes on every branch, `secrets.PAT` for routine CI, or `router-adaptor` publish paths.
 - No product-specific names in Go code; the flavour comes from CI variables.

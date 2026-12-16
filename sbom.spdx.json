@@ -1,0 +1,309 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "creationInfo": {
+    "created": "1970-01-01T00:00:00Z",
+    "creators": [
+      "Tool: license-gen-1.0.0"
+    ]
+  },
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://github.com/eclipse-iofog/router/sbom/e2589fec5d140d3e7b0cd16faf0b3b580074aca558bac4b2e681594831c56463",
+  "extractedLicensingInfos": [],
+  "name": "router",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router",
+      "copyrightText": "NOASSERTION",
+      "description": "Source tree of the router wrapper, plus the upstream C components that the images build and embed.",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:golang/github.com/eclipse-iofog/router",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "EPL-2.0",
+      "licenseDeclared": "EPL-2.0",
+      "name": "router",
+      "versionInfo": "NOASSERTION"
+    },
+    {
+      "SPDXID": "SPDXRef-pkg-github-apache-qpid-proton-0.41.1",
+      "copyrightText": "NOASSERTION",
+      "description": "Built from source and linked into skupper-router.",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/apache/qpid-proton@0.41.1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "name": "qpid-proton",
+      "versionInfo": "0.41.1"
+    },
+    {
+      "SPDXID": "SPDXRef-pkg-github-libunwind-libunwind-v1.8.1",
+      "copyrightText": "NOASSERTION",
+      "description": "Built from source; shipped in the linux/amd64 image only.",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/libunwind/libunwind@v1.8.1",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "name": "libunwind",
+      "versionInfo": "v1.8.1"
+    },
+    {
+      "SPDXID": "SPDXRef-pkg-github-skupperproject-skupper-router-3.5.4",
+      "copyrightText": "NOASSERTION",
+      "description": "Built from the upstream tag by Dockerfile and Dockerfile.edge. The wrapper runs skrouterd as a child process.",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/skupperproject/skupper-router@3.5.4",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "name": "skupper-router",
+      "versionInfo": "3.5.4"
+    },
+    {
+      "SPDXID": "SPDXRef-pkg-github-warmcat-libwebsockets-v4.3.3",
+      "copyrightText": "NOASSERTION",
+      "description": "Built from source and linked into skupper-router.",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/warmcat/libwebsockets@v4.3.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "name": "libwebsockets",
+      "versionInfo": "v4.3.3"
+    },
+    {
+      "SPDXID": "SPDXRef-pkg-golang-github.com-eclipse-iofog-iofog-go-sdk-v3-v3.9.5",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:golang/github.com/eclipse-iofog/iofog-go-sdk/v3@v3.9.5",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "EPL-2.0",
+      "licenseDeclared": "EPL-2.0",
+      "name": "github.com/eclipse-iofog/iofog-go-sdk/v3",
+      "versionInfo": "v3.9.5"
+    },
+    {
+      "SPDXID": "SPDXRef-pkg-golang-github.com-fsnotify-fsnotify-v1.7.0",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:golang/github.com/fsnotify/fsnotify@v1.7.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "name": "github.com/fsnotify/fsnotify",
+      "versionInfo": "v1.7.0"
+    },
+    {
+      "SPDXID": "SPDXRef-pkg-golang-github.com-google-go-cmp-v0.6.0",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:golang/github.com/google/go-cmp@v0.6.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "name": "github.com/google/go-cmp",
+      "versionInfo": "v0.6.0"
+    },
+    {
+      "SPDXID": "SPDXRef-pkg-golang-github.com-gorilla-websocket-v1.5.3",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:golang/github.com/gorilla/websocket@v1.5.3",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-2-Clause",
+      "licenseDeclared": "BSD-2-Clause",
+      "name": "github.com/gorilla/websocket",
+      "versionInfo": "v1.5.3"
+    },
+    {
+      "SPDXID": "SPDXRef-pkg-golang-github.com-interconnectedcloud-go-amqp-v0.12.6-0.20200506124159-f51e540008b5",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:golang/github.com/interconnectedcloud/go-amqp@v0.12.6-0.20200506124159-f51e540008b5",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "name": "github.com/interconnectedcloud/go-amqp",
+      "versionInfo": "v0.12.6-0.20200506124159-f51e540008b5"
+    },
+    {
+      "SPDXID": "SPDXRef-pkg-golang-golang.org-x-sys-v0.48.0",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:golang/golang.org/x/sys@v0.48.0",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "name": "golang.org/x/sys",
+      "versionInfo": "v0.48.0"
+    },
+    {
+      "SPDXID": "SPDXRef-pkg-golang-gotest.tools-v3-v3.5.2",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:golang/gotest.tools/v3@v3.5.2",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "name": "gotest.tools/v3",
+      "versionInfo": "v3.5.2"
+    },
+    {
+      "SPDXID": "SPDXRef-pkg-golang-k8s.io-utils-v0.0.0-20241104100929-3ea5e8cea738",
+      "copyrightText": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:golang/k8s.io/utils@v0.0.0-20241104100929-3ea5e8cea738",
+          "referenceType": "purl"
+        }
+      ],
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "name": "k8s.io/utils",
+      "versionInfo": "v0.0.0-20241104100929-3ea5e8cea738"
+    }
+  ],
+  "relationships": [
+    {
+      "relatedSpdxElement": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router",
+      "relationshipType": "DESCRIBES",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-pkg-github-apache-qpid-proton-0.41.1",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-pkg-github-libunwind-libunwind-v1.8.1",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-pkg-github-skupperproject-skupper-router-3.5.4",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-pkg-github-warmcat-libwebsockets-v4.3.3",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-pkg-golang-github.com-eclipse-iofog-iofog-go-sdk-v3-v3.9.5",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-pkg-golang-github.com-fsnotify-fsnotify-v1.7.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-pkg-golang-github.com-gorilla-websocket-v1.5.3",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-pkg-golang-github.com-interconnectedcloud-go-amqp-v0.12.6-0.20200506124159-f51e540008b5",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-pkg-golang-golang.org-x-sys-v0.48.0",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-pkg-golang-k8s.io-utils-v0.0.0-20241104100929-3ea5e8cea738",
+      "relationshipType": "DEPENDS_ON",
+      "spdxElementId": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router",
+      "relationshipType": "TEST_DEPENDENCY_OF",
+      "spdxElementId": "SPDXRef-pkg-golang-github.com-google-go-cmp-v0.6.0"
+    },
+    {
+      "relatedSpdxElement": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router",
+      "relationshipType": "TEST_DEPENDENCY_OF",
+      "spdxElementId": "SPDXRef-pkg-golang-gotest.tools-v3-v3.5.2"
+    }
+  ],
+  "spdxVersion": "SPDX-2.3"
+}
