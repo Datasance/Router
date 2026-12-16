@@ -14,6 +14,10 @@
 
 - **Go 1.27.5** (was 1.26.11; see `go.mod`). Fixes standard-library advisories GO-2026-7037 (CVE-2026-97048), GO-2026-7039 (CVE-2026-97049), GO-2026-7049 (CVE-2026-97053), GO-2026-7051 (CVE-2026-97044) and GO-2026-7052 (CVE-2026-97047). **Go 1.27.5** is now the minimum. No dependency change and no wrapper behavior change.
 
+### Documentation
+
+- **README**: name the labels Edgelet sets on the router container, `edgelet.iofog.org/role=router` and `edgelet.iofog.org/system=true`. The old `iofog-router` workload label is no longer set by Edgelet.
+
 ### CI and release
 
 - **`ci.yml`**, **`release.yml`**, **`govulncheck.yml`**: Go **1.27.5** in workflow env.
