@@ -380,7 +380,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 Components:
 
-- github.com/eclipse-iofog/iofog-go-sdk/v3@v3.9.5 (EPL-2.0)
+- github.com/eclipse-iofog/iofog-go-sdk/v3@v3.9.6 (EPL-2.0)
 
 ```
 --- LICENSE ---
@@ -3272,12 +3272,12 @@ SOFTWARE.
 Components:
 
 - golang.org/x/crypto@v0.28.0 (BSD-3-Clause)
-- golang.org/x/net@v0.60.0 (BSD-3-Clause)
+- golang.org/x/net@v0.64.0 (BSD-3-Clause)
 - golang.org/x/oauth2@v0.27.0 (BSD-3-Clause)
-- golang.org/x/sync@v0.23.0 (BSD-3-Clause)
-- golang.org/x/sys@v0.48.0 (BSD-3-Clause)
-- golang.org/x/term@v0.46.0 (BSD-3-Clause)
-- golang.org/x/text@v0.42.0 (BSD-3-Clause)
+- golang.org/x/sync@v0.25.0 (BSD-3-Clause)
+- golang.org/x/sys@v0.50.0 (BSD-3-Clause)
+- golang.org/x/term@v0.48.0 (BSD-3-Clause)
+- golang.org/x/text@v0.44.0 (BSD-3-Clause)
 - golang.org/x/time@v0.7.0 (BSD-3-Clause)
 
 ```

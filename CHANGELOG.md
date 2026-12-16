@@ -6,6 +6,10 @@
 
 - **SBOM**: `make sbom` writes `SBOM.md`, `LICENSE-3RD-PARTY.md`, `sbom.cdx.json` (CycloneDX 1.6) and `sbom.spdx.json` (SPDX 2.3) from `sbom.json` with license-gen v1.0.0. They cover the wrapper's Go modules and the C components built into the images (skupper-router, qpid-proton, libwebsockets, libunwind). CI runs `make sbom-check`, which fails when the files are stale.
 
+### SDK and LocalAPI
+
+- **iofog-go-sdk v3.9.6** (`github.com/eclipse-iofog/iofog-go-sdk/v3`), upgraded from v3.9.5. Transitive `golang.org/x/sys` moves from **v0.48.0** to **v0.50.0**; in the module graph `golang.org/x/net`, `x/sync`, `x/term` and `x/text` also move (not linked into the binary). SBOM files regenerated with `make sbom`. No wrapper behavior change.
+
 ### Security
 
 - **Go 1.27.5** (was 1.26.11; see `go.mod`). Fixes standard-library advisories GO-2026-7037 (CVE-2026-97048), GO-2026-7039 (CVE-2026-97049), GO-2026-7049 (CVE-2026-97053), GO-2026-7051 (CVE-2026-97044) and GO-2026-7052 (CVE-2026-97047). **Go 1.27.5** is now the minimum. No dependency change and no wrapper behavior change.
