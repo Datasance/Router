@@ -15,6 +15,7 @@ GOLANGCI_LINT_VERSION ?= v2.16.0
 GOLANGCI_LINT         := $(GOBIN)/golangci-lint
 
 GOVULNCHECK_VERSION ?= v1.11.0
+GOSEC_VERSION ?= v2.30.0
 GOSEC_SCOPE           := ./...
 # Legacy skupper AMQP + container paths: K8s secret names (G101), AMQP type coercion (G115/G109),
 # skrouterd subprocess (G204), env/volume config paths (G304), container file modes (G301/G306), tar utils (G305/G110).
@@ -35,10 +36,13 @@ build:
 test:
 	go test ./...
 
+.PHONY: $(GOLANGCI_LINT)
 $(GOLANGCI_LINT):
-	@echo "Installing golangci-lint $(GOLANGCI_LINT_VERSION) -> $(GOBIN)..."
-	@curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh \
-		| sh -s -- -b $(GOBIN) $(GOLANGCI_LINT_VERSION)
+	@if [ "$$($(GOLANGCI_LINT) version --short 2>/dev/null)" != "$(GOLANGCI_LINT_VERSION:v%=%)" ]; then \
+		echo "Installing golangci-lint $(GOLANGCI_LINT_VERSION) -> $(GOBIN)..."; \
+		curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh \
+			| sh -s -- -b $(GOBIN) $(GOLANGCI_LINT_VERSION); \
+	fi
 
 install-lint: $(GOLANGCI_LINT)
 	@$(GOLANGCI_LINT) version
@@ -59,10 +63,8 @@ fmt-check:
 
 vulncheck:
 	@echo "Running govulncheck..."
-	@if ! command -v govulncheck >/dev/null 2>&1; then \
-		echo "Installing govulncheck..."; \
-		go install golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VERSION); \
-	fi
+	@echo "Installing govulncheck $(GOVULNCHECK_VERSION) with $$(go env GOVERSION)..."
+	@go install golang.org/x/vuln/cmd/govulncheck@$(GOVULNCHECK_VERSION)
 	@chmod +x hack/vulncheck.sh
 	@hack/vulncheck.sh
 	@echo "Verifying module integrity..."
@@ -70,10 +72,8 @@ vulncheck:
 
 security-code:
 	@echo "Running Go static security analysis..."
-	@if ! command -v gosec >/dev/null 2>&1; then \
-		echo "Installing gosec..."; \
-		go install github.com/securego/gosec/v2/cmd/gosec@latest; \
-	fi
+	@echo "Installing gosec $(GOSEC_VERSION) with $$(go env GOVERSION)..."
+	@go install github.com/securego/gosec/v2/cmd/gosec@$(GOSEC_VERSION)
 	@gosec -exclude-generated -exclude-dir=build -exclude-dir=bin -exclude=$(GOSEC_EXCLUDE) $(GOSEC_SCOPE)
 
 sbom:

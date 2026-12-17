@@ -26,6 +26,7 @@
 - **`Dockerfile.edge`**: refresh digest pins for `debian:trixie` (builder and packager) and `debian:trixie-slim`.
 - **golangci-lint v2.16.0** (was v2.12.2) in `ci.yml`, `release.yml` and the `Makefile`; v2.12.2 cannot load Go 1.27 packages. Code adjusted for its new errcheck, revive and staticcheck findings, with no behavior change.
 - **govulncheck v1.11.0** (was v1.1.4) in the `Makefile`; v1.1.4 crashes on the Go 1.27 standard library.
+- `make vulncheck` and `make security-code` now install the pinned govulncheck (v1.11.0) and gosec (v2.30.0) on every run, so both are always built with the Go in use. A copy left over from an older Go could not load Go 1.27 packages. `make lint` reinstalls golangci-lint when the binary is not v2.16.0. gosec was unpinned (`@latest`).
 
 ### Documentation
 
