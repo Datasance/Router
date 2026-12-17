@@ -4,6 +4,7 @@
 
 ### Added
 
+- **Signed images with SBOM and provenance**: the release workflow attaches a BuildKit SBOM and SLSA provenance attestation to each pushed image and signs the published manifest with keyless cosign. Verify with `cosign verify <image>@<digest> --certificate-identity-regexp '^https://github.com/<owner>/Router/' --certificate-oidc-issuer https://token.actions.githubusercontent.com`.
 - **SBOM**: `make sbom` writes `SBOM.md`, `LICENSE-3RD-PARTY.md`, `sbom.cdx.json` (CycloneDX 1.6) and `sbom.spdx.json` (SPDX 2.3) from `sbom.json` with license-gen v1.0.0. They cover the wrapper's Go modules and the C components built into the images (skupper-router, qpid-proton, libwebsockets, libunwind). CI runs `make sbom-check`, which fails when the files are stale.
 
 ### SDK and LocalAPI
