@@ -78,7 +78,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # Internal staging tag; merged into :semver/:latest/:main by publish-manifest (Plan 6).
+      # Internal staging tag; merged into :semver (and :latest/:main for a final tag) by publish-manifest.
       - name: Build and push UBI image
         uses: docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf # v7.2.0
         with:
@@ -133,7 +133,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # Internal staging tag; merged into :semver/:latest/:main by publish-manifest.
+      # Internal staging tag; merged into :semver (and :latest/:main for a final tag) by publish-manifest.
       - name: Build and push edge image
         uses: docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf # v7.2.0
         with:
@@ -188,10 +188,13 @@ jobs:
 
       - name: Create and push multi-arch manifest
         run: |
-          docker buildx imagetools create \
-            -t "${ROUTER_CONTAINER_IMAGE}:${SEMVER}" \
-            -t "${ROUTER_CONTAINER_IMAGE}:latest" \
-            -t "${ROUTER_CONTAINER_IMAGE}:main" \
+          set -euo pipefail
+          tags=(-t "${ROUTER_CONTAINER_IMAGE}:${SEMVER}")
+          # A pre-release such as v3.9.5-rc.1 publishes only its own tag.
+          if [[ "${SEMVER}" != *-* ]]; then
+            tags+=(-t "${ROUTER_CONTAINER_IMAGE}:latest" -t "${ROUTER_CONTAINER_IMAGE}:main")
+          fi
+          docker buildx imagetools create "${tags[@]}" \
             "${ROUTER_CONTAINER_IMAGE}:${SEMVER}-ubi" \
             "${ROUTER_CONTAINER_IMAGE}:${SEMVER}-edge"
 

@@ -25,6 +25,7 @@
 - **`Dockerfile`**, **`Dockerfile.edge`**: `golang:1.27.5-alpine` builder image, digest-pinned. **`Dockerfile.dev`**: `golang:1.27.5-alpine`.
 - **`Dockerfile`**: refresh digest pins for `ubi9/ubi-minimal` (builder and tz stages) and `ubi9/ubi` (packager).
 - **`Dockerfile.edge`**: refresh digest pins for `debian:trixie` (builder and packager) and `debian:trixie-slim`.
+- **`release.yml`**: a pre-release tag, such as `v3.9.5-rc.1`, publishes only its own image tag. Only a release moves `:latest` and `:main`.
 - **golangci-lint v2.16.0** (was v2.12.2) in `ci.yml`, `release.yml` and the `Makefile`; v2.12.2 cannot load Go 1.27 packages. Code adjusted for its new errcheck, revive and staticcheck findings, with no behavior change.
 - **govulncheck v1.11.0** (was v1.1.4) in the `Makefile`; v1.1.4 crashes on the Go 1.27 standard library.
 - `make vulncheck` and `make security-code` now install the pinned govulncheck (v1.11.0) and gosec (v2.30.0) on every run, so both are always built with the Go in use. A copy left over from an older Go could not load Go 1.27 packages. `make lint` reinstalls golangci-lint when the binary is not v2.16.0. gosec was unpinned (`@latest`).
