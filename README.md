@@ -26,7 +26,7 @@ Identical git tree; registry and OCI labels differ by mirror CI variables only.
 | Eclipse ioFog (upstream) | `ghcr.io/eclipse-iofog/router` |
 | Datasance (PoT-facing) | `ghcr.io/datasance/router` |
 
-Release tags: `:semver` (e.g. `:3.9.5`), `:latest`, and `:main` on a unified **4-platform** manifest (`linux/amd64`, `linux/arm64`, `linux/arm/v7`, `linux/riscv64`).
+Release tags: `:semver` (e.g. `:3.9.5`), and for a final release also `:latest` and `:main`, on a unified **4-platform** manifest (`linux/amd64`, `linux/arm64`, `linux/arm/v7`, `linux/riscv64`).
 
 ## Dual-mirror workflow
 
