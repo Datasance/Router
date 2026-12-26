@@ -3,12 +3,12 @@
   "creationInfo": {
     "created": "1970-01-01T00:00:00Z",
     "creators": [
-      "Tool: license-gen-1.0.0"
+      "Tool: license-gen-1.0.2"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://github.com/eclipse-iofog/router/sbom/ccb87bb6340a9de42194b14ca4247c53f741a69086589528cb469aecfc624662",
-  "extractedLicensingInfos": [],
+  "documentNamespace": "https://github.com/eclipse-iofog/router/sbom/05e2d2670f0404e9442109adb8e7da3be82652ad8063c7cb07354a45ef2a3251",
+  "hasExtractedLicensingInfos": [],
   "name": "router",
   "packages": [
     {

@@ -272,12 +272,12 @@
         {
           "name": "license-gen",
           "type": "application",
-          "version": "1.0.0"
+          "version": "1.0.2"
         }
       ]
     }
   },
-  "serialNumber": "urn:uuid:269a09a4-a849-5db5-bcea-741e1ab51b76",
+  "serialNumber": "urn:uuid:115bd2c3-8cdd-525d-ae50-6c73fa905b3c",
   "specVersion": "1.6",
   "version": 1
 }

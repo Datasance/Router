@@ -22,7 +22,7 @@ GOSEC_SCOPE           := ./...
 GOSEC_EXCLUDE         := G101,G109,G110,G115,G204,G301,G304,G305,G306
 
 # license-gen writes the SBOM files from sbom.json
-LICENSEGEN_VERSION ?= v1.0.0
+LICENSEGEN_VERSION ?= v1.0.2
 LICENSEGEN         := go run github.com/Datasance/license-gen/cmd/license-gen@$(LICENSEGEN_VERSION)
 
 .PHONY: all build test lint lint-fix install-lint fmt fmt-check vulncheck security-code sbom sbom-check clean
