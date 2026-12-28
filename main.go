@@ -152,11 +152,25 @@ func runPotMode() error {
 			if err := updateConfig(edgeletClient, newConfig); err != nil {
 				log.Printf("Error updating config from EdgeletAPI: %v", err)
 			} else {
-				if err := router.UpdateRouter(newConfig); err != nil {
+				if err := updateRouter(newConfig); err != nil {
 					log.Printf("Error updating router: %v", err)
 				}
 			}
 		}
+	}
+}
+
+// updateRouter applies newConfig to the running router. It tries again after a failure, because no
+// later event follows when, for example, the router still starts and doesn't accept connections yet.
+func updateRouter(newConfig *rt.Config) error {
+	const attemptLimit = 5
+	for attempt := 1; ; attempt++ {
+		err := router.UpdateRouter(newConfig)
+		if err == nil || attempt == attemptLimit {
+			return err
+		}
+		log.Printf("WARN: Failed to update the router (attempt %d/%d): %v", attempt, attemptLimit, err)
+		time.Sleep(time.Duration(attempt) * time.Second)
 	}
 }
 

@@ -2,10 +2,12 @@ package router
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"log"
 	"os"
 	"path/filepath"
+	"sync"
 	"time"
 
 	"github.com/eclipse-iofog/router/internal/config"
@@ -26,10 +28,68 @@ type Config struct {
 
 type Router struct {
 	Config *Config
+	// mu keeps configuration updates and certificate updates apart. They arrive on different goroutines.
+	mu sync.Mutex
+}
+
+// managementClient is the part of the router's management API that a configuration update needs.
+type managementClient interface {
+	CreateSslProfile(profile qdr.SslProfile) error
+	GetLocalConnectors() (map[string]qdr.Connector, error)
+	UpdateConnectorConfig(changes *qdr.ConnectorDifference) error
+	GetLocalBridgeConfig() (*qdr.BridgeConfig, error)
+	UpdateLocalBridgeConfig(changes *qdr.BridgeConfigDifference) error
+}
+
+// applyConfig brings the connectors and the TCP bridges of the running router in line with newConfig.
+// A connector that fails doesn't keep the bridges from being updated.
+func applyConfig(client managementClient, newConfig *Config) error {
+	return errors.Join(applyConnectors(client, newConfig), applyBridges(client, newConfig))
+}
+
+func applyConnectors(client managementClient, newConfig *Config) error {
+	current, err := client.GetLocalConnectors()
+	if err != nil {
+		return fmt.Errorf("failed to get current connectors: %w", err)
+	}
+	changes := qdr.ConnectorsDifference(current, &qdr.RouterConfig{
+		SslProfiles: newConfig.SslProfiles,
+		Connectors:  newConfig.Connectors,
+	}, nil)
+	if changes.Empty() {
+		return nil
+	}
+	for name, profile := range changes.AddedSslProfiles {
+		if name == "" || profile.Name == "" {
+			continue
+		}
+		if err := client.CreateSslProfile(profile); err != nil {
+			return fmt.Errorf("failed to create SSL profile %s: %w", name, err)
+		}
+	}
+	if err := client.UpdateConnectorConfig(changes); err != nil {
+		return fmt.Errorf("failed to update connectors: %w", err)
+	}
+	return nil
+}
+
+func applyBridges(client managementClient, newConfig *Config) error {
+	current, err := client.GetLocalBridgeConfig()
+	if err != nil {
+		return fmt.Errorf("failed to get current bridge config: %w", err)
+	}
+	changes := current.Difference(&newConfig.Bridges)
+	log.Printf("DEBUG: Bridge config changes: %+v", changes)
+	if err := client.UpdateLocalBridgeConfig(changes); err != nil {
+		return fmt.Errorf("failed to update bridge config: %w", err)
+	}
+	return nil
 }
 
 func (r *Router) UpdateRouter(newConfig *Config) error {
 	log.Print("DEBUG: Starting router configuration update")
+	r.mu.Lock()
+	defer r.mu.Unlock()
 
 	// Create agent pool and get client
 	log.Print("DEBUG: Creating agent pool")
@@ -39,26 +99,14 @@ func (r *Router) UpdateRouter(newConfig *Config) error {
 		log.Printf("ERROR: Failed to get client from pool: %v", err)
 		return fmt.Errorf("failed to get client from pool: %w", err)
 	}
+	defer func() { _ = client.Close() }()
 
-	// Get current bridge configuration
-	log.Print("DEBUG: Getting current bridge configuration")
-	currentBridgeConfig, err := client.GetLocalBridgeConfig()
-	if err != nil {
-		log.Printf("ERROR: Failed to get current bridge config: %v", err)
-		return fmt.Errorf("failed to get current bridge config: %w", err)
+	if err := applyConfig(client, newConfig); err != nil {
+		log.Printf("ERROR: Failed to update the running router: %v", err)
+		return err
 	}
 
-	// Calculate differences using qdr's built-in Difference method
-	log.Print("DEBUG: Calculating bridge configuration differences")
-	changes := currentBridgeConfig.Difference(&newConfig.Bridges)
-	log.Printf("DEBUG: Bridge config changes: %+v", changes)
-
-	// Update via AMQP management using qdr's built-in function
-	log.Print("DEBUG: Updating bridge configuration")
-	if err := client.UpdateLocalBridgeConfig(changes); err != nil {
-		log.Printf("ERROR: Failed to update bridge config: %v", err)
-		return fmt.Errorf("failed to update bridge config: %w", err)
-	}
+	r.Config = newConfig
 
 	// Update the configuration file (skip on Kubernetes; config is read-only from ConfigMap)
 	if !config.IsKubernetesRouterMode() {
@@ -71,14 +119,6 @@ func (r *Router) UpdateRouter(newConfig *Config) error {
 		}
 	}
 
-	// Update the in-memory configuration
-	r.Config = newConfig
-
-	// Return client to the pool instead of closing it
-	if client != nil {
-		agentPool.Put(client)
-	}
-
 	log.Print("DEBUG: Router configuration update completed successfully")
 	return nil
 }
@@ -87,6 +127,8 @@ func (r *Router) UpdateRouter(newConfig *Config) error {
 // writes the router config file, and calls qdr ReloadSslProfile for each profile so the
 // running router picks up cert rotation without restart.
 func (r *Router) OnSSLProfilesFromDisk(profiles map[string]qdr.SslProfile) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
 	if r.Config == nil || r.Config.SslProfiles == nil {
 		return
 	}
@@ -108,7 +150,7 @@ func (r *Router) OnSSLProfilesFromDisk(profiles map[string]qdr.SslProfile) {
 		log.Printf("ERROR: Failed to get qdr client for SSL profile reload: %v", err)
 		return
 	}
-	defer agentPool.Put(client)
+	defer func() { _ = client.Close() }()
 	for name := range profiles {
 		if err := client.ReloadSslProfile(name); err != nil {
 			log.Printf("ERROR: Failed to reload SSL profile %s: %v", name, err)

@@ -952,12 +952,24 @@ func (a *BridgeConfigDifference) Print() {
 	log.Printf("SslProfiles added=%v, deleted=%v", a.AddedSslProfiles, a.DeletedSSlProfiles)
 }
 
+// equivalentTo reports whether a running connector already does what the desired one asks for.
+// The router reports a cost of 1 when the configuration has none.
+func (connector Connector) equivalentTo(desired Connector) bool {
+	return connector.Host == desired.Host && connector.Port == desired.Port &&
+		connector.Role == desired.Role && connector.SslProfile == desired.SslProfile &&
+		max(connector.Cost, 1) == max(desired.Cost, 1)
+}
+
 func ConnectorsDifference(actual map[string]Connector, desired *RouterConfig, ignorePrefix *string) *ConnectorDifference {
 	result := ConnectorDifference{}
 	result.AddedSslProfiles = make(map[string]SslProfile)
 	for key, v1 := range desired.Connectors {
-		_, ok := actual[key]
-		if !ok {
+		v2, ok := actual[key]
+		if ok && !v2.equivalentTo(v1) {
+			// A running connector can't be updated, so it is deleted and created again.
+			result.Deleted = append(result.Deleted, v2)
+		}
+		if !ok || !v2.equivalentTo(v1) {
 			result.Added = append(result.Added, v1)
 			result.AddedSslProfiles[v1.SslProfile] = desired.SslProfiles[v1.SslProfile]
 		}

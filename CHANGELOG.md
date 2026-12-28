@@ -7,6 +7,12 @@
 - **Signed images with SBOM and provenance**: the release workflow attaches a BuildKit SBOM and SLSA provenance attestation to each pushed image and signs the published manifest with keyless cosign. Verify with `cosign verify <image>@<digest> --certificate-identity-regexp '^https://github.com/<owner>/Router/' --certificate-oidc-issuer https://token.actions.githubusercontent.com`.
 - **SBOM**: `make sbom` writes `SBOM.md`, `LICENSE-3RD-PARTY.md`, `sbom.cdx.json` (CycloneDX 1.6) and `sbom.spdx.json` (SPDX 2.3) from `sbom.json` with license-gen v1.0.0. They cover the wrapper's Go modules and the C components built into the images (skupper-router, qpid-proton, libwebsockets, libunwind). CI runs `make sbom-check`, which fails when the files are stale.
 
+### Fixed
+
+- **Changed upstream router**: a running router now applies added, changed and removed connectors, for example when the address of the upstream router changes. It used to apply only TCP listeners and TCP connectors, so it kept dialing the old address until its container was created again. Connectors that did not change keep their connection.
+- **Failed updates**: with Edgelet, the wrapper tries a failed configuration update up to 5 times, for example while the router still starts. It used to wait for the next change. It now also logs an error when the router refuses a change. It used to report success.
+- **Configuration file**: after an update, the router configuration file contains the new configuration. It used to contain the previous one.
+
 ### SDK and LocalAPI
 
 - **iofog-go-sdk v3.9.6** (`github.com/eclipse-iofog/iofog-go-sdk/v3`), upgraded from v3.9.5. Transitive `golang.org/x/sys` moves from **v0.48.0** to **v0.50.0**; in the module graph `golang.org/x/net`, `x/sync`, `x/term` and `x/text` also move (not linked into the binary). SBOM files regenerated with `make sbom`. No wrapper behavior change.
