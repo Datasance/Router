@@ -354,8 +354,8 @@ func (a *Agent) request(operation string, typename string, name string, attribut
 		return fmt.Errorf("failed to receive response: %w", err)
 	}
 	_ = response.Accept()
-	if status, ok := AsInt(response.ApplicationProperties["statusCode"]); !ok && !isOk(status) {
-		return fmt.Errorf("query failed with: %s", response.ApplicationProperties["statusDescription"])
+	if status, ok := AsInt(response.ApplicationProperties["statusCode"]); !ok || !isOk(status) {
+		return fmt.Errorf("%s of %s %q failed with: %v", operation, typename, name, response.ApplicationProperties["statusDescription"])
 	}
 	return nil
 }
@@ -884,27 +884,29 @@ func (a *Agent) GetLocalBridgeConfig() (*BridgeConfig, error) {
 }
 
 func (a *Agent) UpdateLocalBridgeConfig(changes *BridgeConfigDifference) error {
+	// One refused bridge doesn't keep the others from being updated.
+	var errs []error
 	for _, deleted := range changes.TCPConnectors.Deleted {
 		if err := a.Delete("io.skupper.router.tcpConnector", deleted); err != nil {
-			return fmt.Errorf("error deleting tcp connectors: %w", err)
+			errs = append(errs, fmt.Errorf("error deleting tcp connectors: %w", err))
 		}
 	}
 	for _, deleted := range changes.TCPListeners.Deleted {
 		if err := a.Delete("io.skupper.router.tcpListener", deleted); err != nil {
-			return fmt.Errorf("error deleting tcp listeners: %w", err)
+			errs = append(errs, fmt.Errorf("error deleting tcp listeners: %w", err))
 		}
 	}
 	for _, added := range changes.TCPConnectors.Added {
 		if err := a.Create("io.skupper.router.tcpConnector", added.Name, added); err != nil {
-			return fmt.Errorf("error adding tcp connectors: %w", err)
+			errs = append(errs, fmt.Errorf("error adding tcp connectors: %w", err))
 		}
 	}
 	for _, added := range changes.TCPListeners.Added {
 		if err := a.Create("io.skupper.router.tcpListener", added.Name, added); err != nil {
-			return fmt.Errorf("error adding tcp listeners: %w", err)
+			errs = append(errs, fmt.Errorf("error adding tcp listeners: %w", err))
 		}
 	}
-	return nil
+	return errors.Join(errs...)
 }
 
 func (a *Agent) GetBridges(routers []Router) ([]BridgeConfig, error) {
@@ -1103,6 +1105,8 @@ func asConnectorStatus(record Record) ConnectorStatus {
 func asConnector(record Record) Connector {
 	return Connector{
 		Name:           record.AsString("name"),
+		Role:           asRole(record.AsString("role")),
+		Cost:           int32(record.AsInt("cost")),
 		Host:           record.AsString("host"),
 		Port:           record.AsString("port"),
 		RouteContainer: record.AsBool("routeContainer"),
@@ -1148,12 +1152,7 @@ func asSslProfile(record Record) SslProfile {
 }
 
 func (a *Agent) UpdateConnectorConfig(changes *ConnectorDifference) error {
-	for _, deleted := range changes.Deleted {
-		if err := a.Delete("io.skupper.router.connector", deleted.Name); err != nil {
-			return fmt.Errorf("error deleting connectors: %w", err)
-		}
-	}
-
+	// Check everything first, so that a connector that can't be created doesn't cost a working one.
 	for _, added := range changes.Added {
 		if len(added.Host) == 0 {
 			return errors.New("no host specified while creating a connector")
@@ -1167,6 +1166,9 @@ func (a *Agent) UpdateConnectorConfig(changes *ConnectorDifference) error {
 			sslProfile, err := a.GetSslProfileByName(added.SslProfile)
 			if err != nil {
 				return err
+			}
+			if sslProfile == nil {
+				return fmt.Errorf("no SSL Profile with name %s found", added.SslProfile)
 			}
 
 			if sslProfile.CaCertFile != "" {
@@ -1190,7 +1192,15 @@ func (a *Agent) UpdateConnectorConfig(changes *ConnectorDifference) error {
 				}
 			}
 		}
+	}
 
+	for _, deleted := range changes.Deleted {
+		if err := a.Delete("io.skupper.router.connector", deleted.Name); err != nil {
+			return fmt.Errorf("error deleting connectors: %w", err)
+		}
+	}
+
+	for _, added := range changes.Added {
 		if err := a.Create("io.skupper.router.connector", added.Name, added); err != nil {
 			return fmt.Errorf("error adding connectors: %w", err)
 		}

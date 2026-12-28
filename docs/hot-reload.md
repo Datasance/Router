@@ -6,7 +6,7 @@ audience: operator
 
 # Router hot reload
 
-This page describes how the Router wrapper starts `skrouterd` in Edgelet mode and in Kubernetes mode, and what happens to a configuration change while the router runs. The short version: TCP listeners and TCP connectors change live, certificates of existing SSL profiles reload live, and everything else needs a restart.
+This page describes how the Router wrapper starts `skrouterd` in Edgelet mode and in Kubernetes mode, and what happens to a configuration change while the router runs. The short version: connectors, TCP listeners and TCP connectors change live, certificates of existing SSL profiles reload live, and everything else needs a restart.
 
 ```text
 router (the wrapper, container main process)
@@ -50,9 +50,9 @@ For each signal the wrapper:
 
 1. Starts from an empty configuration.
 2. Fetches the object from `GET /v1/microservices/config`, with the same 5 attempts.
-3. Applies the bridge differences. See [Bridge update](#bridge-update).
+3. Applies the differences to the running router. See [Live update](#live-update). It makes up to 5 attempts, with pauses of 1, 2, 3 and 4 seconds, for example while `skrouterd` doesn't accept AMQP connections on port `5672` yet.
 
-A failed fetch or update is logged, and the wrapper waits for the next signal. Nothing retries a failed update on a timer. A signal that arrives before `skrouterd` accepts AMQP connections on port `5672` fails and isn't applied until a later signal.
+A fetch or update that still fails is logged, and the wrapper waits for the next signal.
 
 ## Kubernetes mode startup
 
@@ -68,7 +68,7 @@ sequenceDiagram
   W->>S: launch.sh -c /tmp/skrouterd.json
   Note over W,F: fsnotify on the parent directory
   Op->>F: replace file contents
-  W->>S: AMQP delete and create TCP bridges
+  W->>S: AMQP delete and create connectors and TCP bridges
 ```
 
 1. The wrapper reads `QDROUTERD_CONF`. While the file doesn't exist, it tries again once a second, up to 30 attempts. Any other read error, or a file still missing after that, stops the process.
@@ -86,34 +86,36 @@ The watcher reacts to `Create` and `Write` events whose path is exactly `QDROUTE
 
 <!-- TODO(verify): the operator mounts the router ConfigMap as a volume at /tmp. Kubelet updates a ConfigMap volume by swapping the ..data symlink, so the event names are /tmp/..data and /tmp/..data_tmp, not /tmp/skrouterd.json. Engineer to confirm that a ConfigMap update reaches this watcher. -->
 
-The wrapper compares the new content with the last content it applied. Identical content does nothing. Different content is parsed and passed to the [bridge update](#bridge-update). After a successful update, the new content becomes the last applied content. After a failure it stays at the previous content, so a later write of the same new content is tried again. Nothing retries a failure without a new file event.
+The wrapper compares the new content with the last content it applied. Identical content does nothing. Different content is parsed and passed to the [live update](#live-update). After a successful update, the new content becomes the last applied content. After a failure it stays at the previous content, so a later write of the same new content is tried again. Nothing retries a failure without a new file event.
 
-## Bridge update
+## Live update
 
-The bridge update is the same in both modes. The wrapper opens `amqp://localhost:5672` without TLS and changes only TCP bridges:
+The live update is the same in both modes. The wrapper opens `amqp://localhost:5672` without TLS and changes connectors and TCP bridges:
 
-1. It queries `io.skupper.router.tcpConnector` and `io.skupper.router.tcpListener` in the running router.
-2. It compares that live set with the bridges in the new configuration.
-3. It deletes removed connectors, then removed listeners.
-4. It creates added connectors, then added listeners.
-5. In Edgelet mode only, it writes `QDROUTERD_CONF` from the configuration it held before this update, then keeps the new configuration in memory.
+1. It queries `io.skupper.router.connector` and compares the running connectors with the new configuration.
+2. It creates the SSL profile of an added or changed connector when the router doesn't have it. Then it deletes removed and changed connectors, and creates added and changed ones.
+3. It queries `io.skupper.router.tcpConnector` and `io.skupper.router.tcpListener` and compares them with the bridges in the new configuration.
+4. It deletes removed TCP connectors, then removed TCP listeners. Then it creates added TCP connectors, then added TCP listeners.
+5. It keeps the new configuration in memory and, in Edgelet mode only, writes it to `QDROUTERD_CONF`.
 
-Two endpoints with the same name are the same when host, port, address, `siteID`, `processId` and `verifyHostname` match. An empty host matches `0.0.0.0` and `::`. A missing `verifyHostname` matches `true`. A changed endpoint is deleted and created again.
+Two connectors with the same name are the same when host, port, role, cost and `sslProfile` match. A missing cost matches `1`. A changed connector is deleted and created again, so its connection closes and opens again. Other connectors keep their connection.
+
+Two TCP endpoints with the same name are the same when host, port, address, `siteID`, `processId` and `verifyHostname` match. An empty host matches `0.0.0.0` and `::`. A missing `verifyHostname` matches `true`. A changed endpoint is deleted and created again.
 
 `sslProfile` on a TCP listener or connector isn't part of that comparison. A change to that field alone isn't sent to the router.
 
 These parts of the configuration are kept in memory and aren't sent to the router:
 
 - the `router` entity (`id`, `mode` and the other router attributes)
-- AMQP `listener` and `connector` entities
+- AMQP `listener` entities
 - addresses, log modules and the site
-- new or removed `sslProfile` entities
+- removed `sslProfile` entities, and new ones that no added or changed connector uses
 
 ### The file write in Edgelet mode
 
-The write in step 5 uses the configuration from before the update, so the file on disk is one update behind. The next update, or a certificate scan, writes the newer configuration. This doesn't affect the running router, because `skrouterd` doesn't read the file again. When the container starts again, the wrapper fetches the configuration from Edgelet and writes a fresh file before `skrouterd` starts. `/tmp` doesn't survive a new container.
+The write in step 5 doesn't affect the running router, because `skrouterd` doesn't read the file again. When the container starts again, the wrapper fetches the configuration from Edgelet and writes a fresh file before `skrouterd` starts. `/tmp` doesn't survive a new container.
 
-A change to listeners, connectors, the router entity, addresses or log modules therefore takes effect at the next container start.
+A change to AMQP listeners, the router entity, addresses or log modules therefore takes effect at the next container start.
 
 In Kubernetes mode the wrapper never writes the file. The mounted file stays under the operator's control.
 
@@ -123,13 +125,16 @@ Each update opens a new connection to `amqp://localhost:5672`, with a session, a
 
 | Change | Operation | Entity type |
 | --- | --- | --- |
+| Connector removed or replaced | `DELETE` | `io.skupper.router.connector` |
+| Connector added or replaced | `CREATE` | `io.skupper.router.connector` |
+| New SSL profile of a connector | `CREATE` | `io.skupper.router.sslProfile` |
 | TCP connector removed or replaced | `DELETE` | `io.skupper.router.tcpConnector` |
 | TCP listener removed or replaced | `DELETE` | `io.skupper.router.tcpListener` |
 | TCP connector added or replaced | `CREATE` | `io.skupper.router.tcpConnector` |
 | TCP listener added or replaced | `CREATE` | `io.skupper.router.tcpListener` |
 | Certificate files changed for an existing profile | `UPDATE` | `io.skupper.router.sslProfile` |
 
-Deletes run before creates. The first management error stops the rest of that update. The wrapper replaces its in-memory configuration only after the bridge update, and in Edgelet mode the file write, succeed.
+Deletes run before creates. The wrapper checks all new connectors before it deletes one. An error in the connectors stops the rest of the connector changes, but the TCP bridges are still updated. An error in one bridge doesn't stop the others. The wrapper replaces its in-memory configuration only when both succeed.
 
 ## Process exit
 
@@ -151,7 +156,7 @@ A later management or watch error is logged and doesn't stop the process.
 | Mode switch, Edgelet loop, Kubernetes loop, fetch retries | `main.go` |
 | `SKUPPER_PLATFORM` | `internal/config/platform.go` |
 | `QDROUTERD_CONF`, `SSL_PROFILE_PATH` | `internal/config/env.go` |
-| Write the array, start `launch.sh`, bridge update, SSL reload | `internal/router/router.go` |
+| Write the array, start `launch.sh`, live update, SSL reload | `internal/router/router.go` |
 | Parse and compare configurations | `internal/qdr/qdr.go` |
 | AMQP management client | `internal/qdr/amqp_mgmt.go`, `internal/qdr/messaging.go` |
 | Configuration file watch | `internal/watch/config.go` |

@@ -19,7 +19,7 @@ The `SKUPPER_PLATFORM` environment variable selects one of two modes.
 | Edgelet | As a system microservice on an Edgelet node | The Edgelet local API (`GET /v1/microservices/config`) |
 | Kubernetes | In the router Deployment that the Kubernetes operator creates | A file the operator mounts at `QDROUTERD_CONF` |
 
-In both modes the wrapper changes TCP listeners and TCP connectors in the running router, and reloads certificates for SSL profiles the router already has. Every other change takes effect when the container restarts. [Hot reload](hot-reload.md) explains why.
+In both modes the wrapper changes connectors, TCP listeners and TCP connectors in the running router, and reloads certificates for SSL profiles the router already has. Every other change takes effect when the container restarts. [Hot reload](hot-reload.md) explains why.
 
 ## Pages
 
