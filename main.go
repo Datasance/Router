@@ -125,7 +125,7 @@ func runPotMode() error {
 	if clientError != nil {
 		return clientError
 	}
-	if err := updateConfig(edgeletClient, router.Config); err != nil {
+	if err := updateConfig(edgeletClient, router.Config, startAttemptLimit); err != nil {
 		return err
 	}
 	confChannel := edgeletClient.EstablishControlWsConnection(0)
@@ -149,7 +149,7 @@ func runPotMode() error {
 					TCPConnectors: make(map[string]qdr.TCPEndpoint),
 				},
 			}
-			if err := updateConfig(edgeletClient, newConfig); err != nil {
+			if err := updateConfig(edgeletClient, newConfig, updateAttemptLimit); err != nil {
 				log.Printf("Error updating config from EdgeletAPI: %v", err)
 			} else {
 				if err := updateRouter(newConfig); err != nil {
@@ -174,8 +174,23 @@ func updateRouter(newConfig *rt.Config) error {
 	}
 }
 
-func updateConfig(edgeletClient *sdk.EdgeletAPIClient, config any) error {
-	const attemptLimit = 5
+// configClient is the part of the EdgeletAPI client that updateConfig needs.
+type configClient interface {
+	GetConfigIntoStruct(config any) error
+}
+
+const (
+	// startAttemptLimit gives Edgelet about 50 seconds. It can refuse the token of the router for
+	// some time, for example while the node is provisioned again.
+	startAttemptLimit  = 15
+	updateAttemptLimit = 5
+	maxConfigPause     = 4 * time.Second
+)
+
+// sleep is replaced in tests.
+var sleep = time.Sleep
+
+func updateConfig(edgeletClient configClient, config any, attemptLimit int) error {
 	var lastErr error
 
 	for attempt := 1; attempt <= attemptLimit; attempt++ {
@@ -187,7 +202,7 @@ func updateConfig(edgeletClient *sdk.EdgeletAPIClient, config any) error {
 			break
 		}
 		log.Printf("WARN: Failed to get config from ioFog local API (attempt %d/%d): %v", attempt, attemptLimit, lastErr)
-		time.Sleep(time.Duration(attempt) * time.Second)
+		sleep(min(time.Duration(attempt)*time.Second, maxConfigPause))
 	}
 
 	var authErr *sdk.AuthMaterialError

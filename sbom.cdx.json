@@ -82,7 +82,7 @@
       "version": "v4.3.3"
     },
     {
-      "bom-ref": "pkg:golang/github.com/eclipse-iofog/iofog-go-sdk/v3@v3.9.6",
+      "bom-ref": "pkg:golang/github.com/eclipse-iofog/iofog-go-sdk/v3@v3.9.7-rc.2",
       "licenses": [
         {
           "expression": "EPL-2.0"
@@ -95,10 +95,10 @@
           "value": "linux-amd64,linux-arm,linux-arm64,linux-riscv64"
         }
       ],
-      "purl": "pkg:golang/github.com/eclipse-iofog/iofog-go-sdk/v3@v3.9.6",
+      "purl": "pkg:golang/github.com/eclipse-iofog/iofog-go-sdk/v3@v3.9.7-rc.2",
       "scope": "required",
       "type": "library",
-      "version": "v3.9.6"
+      "version": "v3.9.7-rc.2"
     },
     {
       "bom-ref": "pkg:golang/github.com/fsnotify/fsnotify@v1.7.0",
@@ -241,7 +241,7 @@
         "pkg:github/libunwind/libunwind@v1.8.1",
         "pkg:github/skupperproject/skupper-router@3.5.4",
         "pkg:github/warmcat/libwebsockets@v4.3.3",
-        "pkg:golang/github.com/eclipse-iofog/iofog-go-sdk/v3@v3.9.6",
+        "pkg:golang/github.com/eclipse-iofog/iofog-go-sdk/v3@v3.9.7-rc.2",
         "pkg:golang/github.com/fsnotify/fsnotify@v1.7.0",
         "pkg:golang/github.com/gorilla/websocket@v1.5.3",
         "pkg:golang/github.com/interconnectedcloud/go-amqp@v0.12.6-0.20200506124159-f51e540008b5",
@@ -277,7 +277,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:115bd2c3-8cdd-525d-ae50-6c73fa905b3c",
+  "serialNumber": "urn:uuid:2ef47cae-be90-50bb-b6c8-b78dea815cee",
   "specVersion": "1.6",
   "version": 1
 }

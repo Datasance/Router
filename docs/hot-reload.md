@@ -34,7 +34,7 @@ sequenceDiagram
 ```
 
 1. The wrapper creates the Edgelet client. An empty `EDGELET_MICROSERVICE_UID` stops the process here.
-2. It fetches the configuration object with `GET /v1/microservices/config`. It makes up to 5 attempts, with pauses of 1, 2, 3 and 4 seconds. If all 5 fail, the process exits. The error says whether the service-account files were missing or unreadable, Edgelet returned an error, or the requests failed.
+2. It fetches the configuration object with `GET /v1/microservices/config`. It makes up to 15 attempts, with pauses of 1, 2, 3 and then 4 seconds. If all 15 fail, the process exits. The error says whether the service-account files were missing or unreadable, Edgelet returned an error, or the requests failed.
 3. It opens the control WebSocket (`wss://`, or `ws://` when `SSL=false`) in the background and doesn't wait for it. The client reconnects without end, with a delay that starts at 1 second and doubles up to 30 seconds. It buffers up to 5 signals.
 4. It creates the directory of `QDROUTERD_CONF` (mode `0755`), writes the `skrouterd` file (mode `0644`) and starts `launch.sh` with `QDROUTERD_CONF` and `QDROUTERD_CONF_TYPE=json` added to the environment.
 5. It starts the SSL profile watcher. See [Router certificates](certificates.md).
@@ -49,7 +49,7 @@ Edgelet sends a binary WebSocket message whose first byte is `0x0C`. The client 
 For each signal the wrapper:
 
 1. Starts from an empty configuration.
-2. Fetches the object from `GET /v1/microservices/config`, with the same 5 attempts.
+2. Fetches the object from `GET /v1/microservices/config`, with up to 5 attempts and the same pauses.
 3. Applies the differences to the running router. See [Live update](#live-update). It makes up to 5 attempts, with pauses of 1, 2, 3 and 4 seconds, for example while `skrouterd` doesn't accept AMQP connections on port `5672` yet.
 
 A fetch or update that still fails is logged, and the wrapper waits for the next signal.
@@ -143,7 +143,7 @@ Deletes run before creates. The wrapper checks all new connectors before it dele
 These failures before the start step end the process with a non-zero status:
 
 - Kubernetes mode: the file is still missing after 30 attempts, can't be read, or doesn't parse.
-- Edgelet mode: the client can't be created, or the first configuration fetch fails 5 times.
+- Edgelet mode: the client can't be created, or the first configuration fetch fails 15 times.
 
 A later management or watch error is logged and doesn't stop the process.
 

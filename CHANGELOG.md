@@ -11,10 +11,12 @@
 
 - **Changed upstream router**: a running router now applies added, changed and removed connectors, for example when the address of the upstream router changes. It used to apply only TCP listeners and TCP connectors, so it kept dialing the old address until its container was created again. Connectors that did not change keep their connection.
 - **Failed updates**: with Edgelet, the wrapper tries a failed configuration update up to 5 times, for example while the router still starts. It used to wait for the next change. It now also logs an error when the router refuses a change. It used to report success.
+- **Start on a Controller node**: the wrapper no longer waits about 10 seconds for each request to Edgelet when the DNS of the site does not answer. It limits the lookup of the Edgelet name to 2 seconds and then keeps using the address that worked. When Edgelet refuses the first requests, the wrapper now tries up to 15 times before it exits, instead of 5.
 - **Configuration file**: after an update, the router configuration file contains the new configuration. It used to contain the previous one.
 
 ### SDK and LocalAPI
 
+- **iofog-go-sdk v3.9.7-rc.2** (`github.com/eclipse-iofog/iofog-go-sdk/v3`), upgraded from v3.9.6. It limits the lookup of the Edgelet name and remembers the address that worked. No transitive module change. SBOM files regenerated with `make sbom`.
 - **iofog-go-sdk v3.9.6** (`github.com/eclipse-iofog/iofog-go-sdk/v3`), upgraded from v3.9.5. Transitive `golang.org/x/sys` moves from **v0.48.0** to **v0.50.0**; in the module graph `golang.org/x/net`, `x/sync`, `x/term` and `x/text` also move (not linked into the binary). SBOM files regenerated with `make sbom`. No wrapper behavior change.
 
 ### Security

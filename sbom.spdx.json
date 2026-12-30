@@ -7,7 +7,7 @@
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://github.com/eclipse-iofog/router/sbom/05e2d2670f0404e9442109adb8e7da3be82652ad8063c7cb07354a45ef2a3251",
+  "documentNamespace": "https://github.com/eclipse-iofog/router/sbom/9fab6c892845de2a7b28d31579f0e3d7f0d1066c1a5ceb1133c9977d34482852",
   "hasExtractedLicensingInfos": [],
   "name": "router",
   "packages": [
@@ -102,13 +102,13 @@
       "versionInfo": "v4.3.3"
     },
     {
-      "SPDXID": "SPDXRef-pkg-golang-github.com-eclipse-iofog-iofog-go-sdk-v3-v3.9.6",
+      "SPDXID": "SPDXRef-pkg-golang-github.com-eclipse-iofog-iofog-go-sdk-v3-v3.9.7-rc.2",
       "copyrightText": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
-          "referenceLocator": "pkg:golang/github.com/eclipse-iofog/iofog-go-sdk/v3@v3.9.6",
+          "referenceLocator": "pkg:golang/github.com/eclipse-iofog/iofog-go-sdk/v3@v3.9.7-rc.2",
           "referenceType": "purl"
         }
       ],
@@ -116,7 +116,7 @@
       "licenseConcluded": "EPL-2.0",
       "licenseDeclared": "EPL-2.0",
       "name": "github.com/eclipse-iofog/iofog-go-sdk/v3",
-      "versionInfo": "v3.9.6"
+      "versionInfo": "v3.9.7-rc.2"
     },
     {
       "SPDXID": "SPDXRef-pkg-golang-github.com-fsnotify-fsnotify-v1.7.0",
@@ -265,7 +265,7 @@
       "spdxElementId": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router"
     },
     {
-      "relatedSpdxElement": "SPDXRef-pkg-golang-github.com-eclipse-iofog-iofog-go-sdk-v3-v3.9.6",
+      "relatedSpdxElement": "SPDXRef-pkg-golang-github.com-eclipse-iofog-iofog-go-sdk-v3-v3.9.7-rc.2",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-pkg-golang-github.com-eclipse-iofog-router"
     },
