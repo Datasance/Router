@@ -54,9 +54,7 @@ Update the microservice configuration, then restart the container. At start the 
 
 ### Change a connector, TCP listener or TCP connector
 
-Update the mounted file. After 500 milliseconds without further events, the wrapper compares the connectors and bridges and applies the difference. A rewrite with identical content does nothing.
-
-<!-- TODO(verify): confirm that a ConfigMap update produces a Create or Write event on the exact file path. See the note in hot-reload.md. -->
+Update the ConfigMap, or the mounted file. Kubernetes often needs up to a minute to pass a ConfigMap change to the pod. After 500 milliseconds without further events, the wrapper compares the connectors and bridges and applies the difference. A rewrite with identical content does nothing.
 
 ### Rotate a certificate
 

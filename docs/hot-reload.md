@@ -67,7 +67,7 @@ sequenceDiagram
   W->>F: read, retry up to 30 times if missing
   W->>S: launch.sh -c /tmp/skrouterd.json
   Note over W,F: fsnotify on the parent directory
-  Op->>F: replace file contents
+  Op->>F: update the mounted ConfigMap
   W->>S: AMQP delete and create connectors and TCP bridges
 ```
 
@@ -82,11 +82,11 @@ The wrapper doesn't call the Kubernetes API or Edgelet in this mode. In CI, the 
 
 ### File watch
 
-The watcher reacts to `Create` and `Write` events whose path is exactly `QDROUTERD_CONF`. It ignores other files in the directory. Events are debounced for 500 milliseconds, so a burst of writes leads to one read. An empty file and a file that is missing at read time are ignored.
+The watcher reacts to `Create` and `Write` events for two names in the directory: the file in `QDROUTERD_CONF`, and `..data`. Kubernetes updates a mounted ConfigMap by replacing the `..data` link, and the file itself gets no event. The watcher ignores other files. Events are debounced for 500 milliseconds, so a burst of writes leads to one read. The watcher also reads the file once when it starts, to find a change made in the meantime. An empty file and a file that is missing at read time are ignored.
 
-<!-- TODO(verify): the operator mounts the router ConfigMap as a volume at /tmp. Kubelet updates a ConfigMap volume by swapping the ..data symlink, so the event names are /tmp/..data and /tmp/..data_tmp, not /tmp/skrouterd.json. Engineer to confirm that a ConfigMap update reaches this watcher. -->
+Kubernetes needs some time to update the mounted file after the ConfigMap changes, often up to a minute. A ConfigMap mounted with `subPath` is never updated in a running pod.
 
-The wrapper compares the new content with the last content it applied. Identical content does nothing. Different content is parsed and passed to the [live update](#live-update). After a successful update, the new content becomes the last applied content. After a failure it stays at the previous content, so a later write of the same new content is tried again. Nothing retries a failure without a new file event.
+The wrapper compares the new content with the last content it applied. Identical content does nothing. Different content is parsed and passed to the [live update](#live-update). After a successful update, the new content becomes the last applied content. A failed update gets up to 5 attempts, with pauses of 1, 2, 3 and 4 seconds. After the last failure the wrapper waits for the next change of the file and then applies the content, even when it is the previous one. Only one update runs at a time.
 
 ## Live update
 
