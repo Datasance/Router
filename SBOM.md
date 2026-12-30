@@ -26,7 +26,7 @@ Required 10, optional 2, excluded 74.
 | libunwind | v1.8.1 | MIT | image |
 | skupper-router | 3.5.4 | Apache-2.0 | image |
 | libwebsockets | v4.3.3 | MIT | image |
-| github.com/eclipse-iofog/iofog-go-sdk/v3 | v3.9.6 | EPL-2.0 | linux-amd64, linux-arm, linux-arm64, linux-riscv64 |
+| github.com/eclipse-iofog/iofog-go-sdk/v3 | v3.9.7-rc.2 | EPL-2.0 | linux-amd64, linux-arm, linux-arm64, linux-riscv64 |
 | github.com/fsnotify/fsnotify | v1.7.0 | BSD-3-Clause | linux-amd64, linux-arm, linux-arm64, linux-riscv64 |
 | github.com/gorilla/websocket | v1.5.3 | BSD-2-Clause | linux-amd64, linux-arm, linux-arm64, linux-riscv64 |
 | github.com/interconnectedcloud/go-amqp | v0.12.6-0.20200506124159-f51e540008b5 | MIT | linux-amd64, linux-arm, linux-arm64, linux-riscv64 |
