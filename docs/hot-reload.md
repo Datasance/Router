@@ -100,7 +100,7 @@ The live update is the same in both modes. The wrapper opens `amqp://localhost:5
 
 Two connectors with the same name are the same when host, port, role, cost and `sslProfile` match. A missing cost matches `1`. A changed connector is deleted and created again, so its connection closes and opens again. Other connectors keep their connection.
 
-Two TCP endpoints with the same name are the same when host, port, address, `siteID`, `processId` and `verifyHostname` match. An empty host matches `0.0.0.0` and `::`. A missing `verifyHostname` matches `true`. A changed endpoint is deleted and created again.
+Two TCP endpoints with the same name are the same when host, port, address, `siteId`, `processId` and `verifyHostname` match. An empty host matches `0.0.0.0` and `::`. A missing `verifyHostname` matches `true`. A changed endpoint is deleted and created again.
 
 `sslProfile` on a TCP listener or connector isn't part of that comparison. A change to that field alone isn't sent to the router.
 

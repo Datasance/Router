@@ -528,7 +528,7 @@ type TCPEndpoint struct {
 	Host           string `json:"host,omitempty"`
 	Port           string `json:"port,omitempty"`
 	Address        string `json:"address,omitempty"`
-	SiteID         string `json:"siteID,omitempty"`
+	SiteID         string `json:"siteId,omitempty"`
 	SslProfile     string `json:"sslProfile,omitempty"`
 	VerifyHostname *bool  `json:"verifyHostname,omitempty"`
 	ProcessID      string `json:"processId,omitempty"`
@@ -549,7 +549,7 @@ func (e TCPEndpoint) toRecord() Record {
 		result["address"] = e.Address
 	}
 	if e.SiteID != "" {
-		result["siteID"] = e.SiteID
+		result["siteId"] = e.SiteID
 	}
 	if e.SslProfile != "" {
 		result["sslProfile"] = e.SslProfile
