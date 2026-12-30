@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"sync"
 	"time"
 
 	sdk "github.com/eclipse-iofog/iofog-go-sdk/v3/pkg/microservices"
@@ -69,55 +68,50 @@ func runKubernetesMode() error {
 		log.Printf("Failed to unmarshal router config: %v", err)
 		return fmt.Errorf("failed to unmarshal router config: %w", err)
 	}
-	router.Config = &rt.Config{
-		Metadata:    qdrConfig.Metadata,
-		SslProfiles: qdrConfig.SslProfiles,
-		Listeners:   qdrConfig.Listeners,
-		Connectors:  qdrConfig.Connectors,
-		Addresses:   qdrConfig.Addresses,
-		LogConfig:   qdrConfig.LogConfig,
-		SiteConfig:  qdrConfig.SiteConfig,
-		Bridges:     qdrConfig.Bridges,
-	}
+	router.Config = routerConfig(&qdrConfig)
 	exitChannel := make(chan error)
 	go router.StartRouter(exitChannel)
 	ctx := context.Background()
-	var lastAppliedMu sync.Mutex
-	lastApplied := string(data)
-	go watch.ConfigFile(ctx, configPath, func(configJSON string) error {
-		lastAppliedMu.Lock()
-		same := lastApplied == configJSON
-		lastAppliedMu.Unlock()
-		if same {
-			return nil
+	go watch.ConfigFile(ctx, configPath, configFileUpdater(string(data), updateRouter))
+	go watch.SSLProfileDir(ctx, config.GetSSLProfilePath(), router.OnSSLProfilesFromDisk)
+	<-exitChannel //nolint:errcheck // the wrapper exits 0 after the router process exits, by design
+	return nil
+}
+
+// configFileUpdater returns a function that applies changed content of the config file with update.
+// initial is the content that the router started with.
+func configFileUpdater(initial string, update func(*rt.Config) error) func(configJSON string) {
+	lastApplied := initial
+	return func(configJSON string) {
+		if configJSON == lastApplied {
+			return
 		}
 		qdrConfig, err := qdr.UnmarshalRouterConfig(configJSON)
 		if err != nil {
 			log.Printf("ERROR: Failed to unmarshal router config from file: %v", err)
-			return err
+			return
 		}
-		newConfig := &rt.Config{
-			Metadata:    qdrConfig.Metadata,
-			SslProfiles: qdrConfig.SslProfiles,
-			Listeners:   qdrConfig.Listeners,
-			Connectors:  qdrConfig.Connectors,
-			Addresses:   qdrConfig.Addresses,
-			LogConfig:   qdrConfig.LogConfig,
-			SiteConfig:  qdrConfig.SiteConfig,
-			Bridges:     qdrConfig.Bridges,
-		}
-		if err := router.UpdateRouter(newConfig); err != nil {
+		if err := update(routerConfig(&qdrConfig)); err != nil {
 			log.Printf("ERROR: Failed to update router from config file: %v", err)
-			return err
+			// A part of it may be applied, so even the previous content has to be applied again.
+			lastApplied = ""
+			return
 		}
-		lastAppliedMu.Lock()
 		lastApplied = configJSON
-		lastAppliedMu.Unlock()
-		return nil
-	})
-	go watch.SSLProfileDir(ctx, config.GetSSLProfilePath(), router.OnSSLProfilesFromDisk)
-	<-exitChannel //nolint:errcheck // the wrapper exits 0 after the router process exits, by design
-	return nil
+	}
+}
+
+func routerConfig(c *qdr.RouterConfig) *rt.Config {
+	return &rt.Config{
+		Metadata:    c.Metadata,
+		SslProfiles: c.SslProfiles,
+		Listeners:   c.Listeners,
+		Connectors:  c.Connectors,
+		Addresses:   c.Addresses,
+		LogConfig:   c.LogConfig,
+		SiteConfig:  c.SiteConfig,
+		Bridges:     c.Bridges,
+	}
 }
 
 func runPotMode() error {

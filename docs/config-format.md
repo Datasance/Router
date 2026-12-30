@@ -50,7 +50,7 @@ In Edgelet mode, `GET /v1/microservices/config` returns an envelope. The client 
         "name": "ingress:8080",
         "port": "8080",
         "address": "orders:8080",
-        "siteID": "site-a"
+        "siteId": "site-a"
       }
     },
     "TCPConnectors": {}
@@ -69,7 +69,7 @@ Map keys are the entity name for `Listeners`, `Connectors` and `SslProfiles`, th
   ["router", { "id": "edge-1", "mode": "edge", "helloMaxAgeSeconds": "3" }],
   ["sslProfile", { "name": "skupper-internal", "caCertFile": "/etc/skupper-router-certs/skupper-internal/ca.crt", "certFile": "/etc/skupper-router-certs/skupper-internal/tls.crt", "privateKeyFile": "/etc/skupper-router-certs/skupper-internal/tls.key" }],
   ["listener", { "name": "amqp", "host": "0.0.0.0", "port": 5672, "role": "normal" }],
-  ["tcpListener", { "name": "ingress:8080", "port": "8080", "address": "orders:8080", "siteID": "site-a" }],
+  ["tcpListener", { "name": "ingress:8080", "port": "8080", "address": "orders:8080", "siteId": "site-a" }],
   ["log", { "module": "DEFAULT", "enable": "info+" }],
   ["site", { "name": "site-a", "platform": "pot" }]
 ]

@@ -126,7 +126,7 @@ func asTCPEndpoint(record Record) TCPEndpoint {
 		Host:       record.AsString("host"),
 		Port:       record.AsString("port"),
 		Address:    record.AsString("address"),
-		SiteID:     record.AsString("siteID"),
+		SiteID:     record.AsString("siteId"),
 		SslProfile: record.AsString("sslProfile"),
 		ProcessID:  record.AsString("processId"),
 	}
